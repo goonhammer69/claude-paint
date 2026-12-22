@@ -104,3 +104,22 @@ for _,b in ipairs(fleet) do rig(b[1],b[2],b[3]) end
 for _,p in ipairs{{880,560,20},{938,600,24},{985,640,28}} do fillm(rect(p[1],p[2],p[3],H-p[2]),deep,1.57,8); fillm(rect(p[1]-1,p[2]-6,p[3]+2,9),blush,0,5) end
 -- gulls
 for _,g in ipairs{{180,120,15},{232,92,11},{470,150,10}} do line(blush,{g[1],g[2]},{g[1]-g[3],g[2]-g[3]*0.5},0.5); line(blush,{g[1],g[2]},{g[1]+g[3],g[2]-g[3]*0.6},0.5) end
+
+--@ chunk 5
+-- her name
+wait(25*24*60)
+paintname = pile{{"lead white",16},{"vermilion",0.35},{"chrome yellow",0.35}, turps=0.15, name="paintname"}
+do
+  local rg=brush{kind="round",width=2.6,point=0.5,lay=3}
+  local k,x0,y0=1.4,256,557
+  local function P(ox,p) return x0+k*(ox+p[1]), y0-k*p[2]-0.045*k*(ox+p[1]) end
+  local function s(ox,pts) local g={} for i,p in ipairs(pts) do local x,y=P(ox,p); g[i]={x,y,0.8} end
+    for pass=1,2 do rg:reload(paintname,1); rg:gesture(g,{wobble=0.1,ramps={0.03,0.08},shake=0}) end end
+  local x=0
+  s(x,{{10.5,12.5},{7,15},{2.5,12.5},{0.8,7.5},{2.5,2},{6.5,0},{10.5,2}}); s(x,{{6.8,7},{9,7},{11,7}}); s(x,{{11,7},{11,4},{11,0.5}}); x=x+15.5
+  s(x,{{0,15.5},{0,8},{0,0}}); x=x+5
+  s(x,{{0,8},{0,4},{0,0}}); rg:reload(paintname,1); local dx,dy=P(x,{0,12}); rg:touch(dx,dy,{pressure=0.9}); x=x+5
+  for q=1,2 do s(x,{{0,8.5},{0,4},{0,0}}); s(x,{{0,5.5},{2.3,8.3},{4.7,6.3},{4.8,3},{4.8,0}}); s(x,{{4.8,5.5},{7.1,8.3},{9.5,6.3},{9.6,3},{9.6,0}}); x=x+14 end
+  s(x,{{0.6,4.4},{3.5,4.5},{6.3,4.8}}); s(x,{{6.3,4.8},{5.4,7.6},{3.2,8.5},{0.9,6.8},{0.4,4},{1.6,1},{4,0},{6.4,1.4}}); x=x+10.5
+  s(x,{{0,8.5},{0,4},{0,0}}); s(x,{{0,5},{1.8,7.8},{4.6,8}})
+end
